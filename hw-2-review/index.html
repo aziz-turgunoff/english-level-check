@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical English 2: review</title>
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Same booklet column as hw-1. Learning mode: instant feedback, no timer. */
+:root{
+  --bg:#f3f5fa; --card:#ffffff; --fg:#141b2d; --muted:#5b6478; --line:#d6dbe8;
+  --accent:#2447d6; --accent-ink:#ffffff; --accent-soft:#e4e9fc;
+  --good:#12784a; --good-soft:#dff3e8; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font:"Segoe UI","Inter",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1220; --card:#171d30; --fg:#eaeefb; --muted:#9aa4bd; --line:#2b3350;
+    --accent:#7d97ff; --accent-ink:#0b1022; --accent-soft:#222c52;
+    --good:#5fd39a; --good-soft:#143524; --bad:#ff8f86; --bad-soft:#40201e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:17px}
+.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 0}
+h2{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}
+.lead{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.qtext{font-size:20px;line-height:1.45;font-weight:500}
+.hintru{color:var(--muted);font-size:15px}
+.nav{display:flex;gap:10px}
+.btn{font:inherit;font-weight:600;min-height:52px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;flex:1}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{flex:0 0 auto;min-width:96px}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{font-weight:600;font-size:14px}
+input[type=text],textarea{font:inherit;font-size:18px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea.short{min-height:70px}
+.fb{border-radius:12px;padding:10px 14px;font-weight:600}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+.list b{color:var(--accent)}
+.list .ex{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.text{font-size:16px;line-height:1.65;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.hint{font-size:14px;color:var(--muted)}
+.check li{margin:2px 0}
+.out{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:150px}
+.okmsg{color:var(--good);font-weight:600;font-size:14px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span class="brand">Medical English 2 · Review</span><span class="count" id="count"></span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+  <section id="scr-start" class="stack">
+    <span class="tag">Повторение · ошибки из hw-2</span>
+    <h1>Разбор ошибок</h1>
+    <p class="lead">Короткая тренировка на самые трудные места: if и wish про прошлое, past continuous, предлоги в симптомах, much и many. После каждого ответа сразу видно, верно или нет, и почему. Около 10 минут, таймера нет.</p>
+    <div class="card stack">
+      <p><b>1.</b> If и wish: 5 предложений</p>
+      <p><b>2.</b> Past simple и past continuous: 4 предложения</p>
+      <p><b>3.</b> Предлоги: 6 предложений</p>
+      <p><b>4.</b> Much / many / a lot of: 4 предложения</p>
+      <p><b>5.</b> Свой текст: 4 предложения про пациента</p>
+    </div>
+    <div class="stack" style="gap:6px">
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="given-name" placeholder="Your name">
+    </div>
+    <p class="hint">В конце результат отправится сам. Ответы сохраняются на этом телефоне.</p>
+    <div class="nav"><button class="btn primary" id="go" type="button">Начать</button></div>
+  </section>
+
+  <section id="scr-item" class="stack" hidden>
+    <span class="tag" id="it-tag"></span>
+    <p class="hint" id="it-inst"></p>
+    <p class="qtext" id="it-q"></p>
+    <p class="hintru" id="it-ru"></p>
+    <div class="stack" style="gap:6px">
+      <label for="it-ans">Your answer</label>
+      <input type="text" id="it-ans" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    </div>
+    <div class="fb" id="it-fb" role="status" hidden></div>
+    <p class="hint" id="it-why" hidden></p>
+    <div class="nav">
+      <button class="btn small" id="it-back" type="button">Back</button>
+      <button class="btn primary" id="it-check" type="button">Check</button>
+    </div>
+  </section>
+
+  <section id="scr-sent" class="stack" hidden>
+    <span class="tag">Шаг 5 · свой текст</span>
+    <h2>Расскажи историю пациента в 4 предложениях: одно в past continuous («was having…») и одно в past simple.</h2>
+    <div class="card hint">
+      <p>Перед отправкой проверь:</p>
+      <ul class="check">
+        <li>пробел после запятой и точки</li>
+        <li>I'm, а не Im</li>
+        <li>a / an перед существительным в единственном числе</li>
+        <li>предлоги: radiate to, complain of, suffer from, allergic to</li>
+        <li>much pain, many symptoms</li>
+      </ul>
+    </div>
+    <textarea id="sent" placeholder="One sentence per line…" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <p class="hint"><span id="sent-n">0</span> of 4 sentences. Без имён пациентов.</p>
+    <div class="nav">
+      <button class="btn small" id="sent-back" type="button">Back</button>
+      <button class="btn primary" id="finish" type="button">Finish</button>
+    </div>
+  </section>
+
+  <section id="scr-done" class="stack" hidden>
+    <span class="tag">Готово</span>
+    <h2 id="d-line"></h2>
+    <div class="card stack">
+      <p id="d-send" class="hint"></p>
+      <div class="nav"><button class="btn" id="copy" type="button">Copy my result</button></div>
+      <p class="okmsg" id="copied" hidden>Скопировано.</p>
+      <textarea class="out" id="out" readonly hidden></textarea>
+    </div>
+    <div class="nav"><button class="btn" id="again" type="button">Start again</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var SEND = /*SEND*/{"url": "https://docs.google.com/forms/d/e/1FAIpQLSd968EfxTv5CFF2CqTvADmhv_qySAQhNb4Hjroog1z36cTEew/formResponse", "fields": {"name": "entry.163626558", "page": "entry.1875737217", "result": "entry.1034914174"}}/*ENDSEND*/;
+  var G = {
+    ifw:{step:'Шаг 1', tag:'Шаг 1 · if и wish', inst:'Впиши глагол в нужной форме. Сначала реши: это про сейчас или про прошлое? Про прошлое: had + 3-я форма.'},
+    pc:{step:'Шаг 2', tag:'Шаг 2 · past simple и past continuous', inst:'Длительное действие (фон) = was / were + -ing. Короткое событие = past simple.'},
+    prep:{step:'Шаг 3', tag:'Шаг 3 · предлоги', inst:'Впиши один пропущенный предлог.'},
+    mm:{step:'Шаг 4', tag:'Шаг 4 · much / many', inst:'Впиши much, many или a lot of.'}
+  };
+  var RAW = [
+    ["ifw","if past","If the patient ___ (tell) us earlier, we would have started treatment sooner.","про прошлое",["had told"],"If + прошлое: had + 3-я форма (had told)."],
+    ["ifw","wish past","I wish I ___ (know) about the allergy.","про прошлое: я не знала",["had known"],"wish про прошлое: had known, а не have known."],
+    ["ifw","wish present","I wish I ___ (have) more time to study English now.","про сейчас",["had","had more"],"wish про сейчас: past simple (had)."],
+    ["ifw","if past result","If she had taken the tablets, she ___ (recover) faster.","про прошлое, 3 слова",["would have recovered","could have recovered"],"Результат в прошлом: would have + 3-я форма."],
+    ["ifw","wish past","I wish the doctor ___ (explain) the side effects to me.","про прошлое",["had explained"],"Про прошлое: had explained."],
+    ["pc","past cont.","When I came in, the patient ___ (sleep).","фон",["was sleeping"],"Фон в прошлом: was sleeping."],
+    ["pc","past cont.","He ___ (have) chest pain when the ambulance arrived.","фон",["was having"],"Боль уже шла, когда приехала скорая: was having."],
+    ["pc","past cont.","While the nurse ___ (take) his blood pressure, he fainted.","фон",["was taking"],"Фон: was taking. Событие fainted: past simple."],
+    ["pc","past simple","She suddenly ___ (feel) a sharp pain and called a doctor.","короткое событие",["felt"],"Короткое событие: past simple (felt)."],
+    ["prep","radiate to","The pain radiates ___ the left arm.","куда отдаёт",["to"],"radiate to."],
+    ["prep","complain of","She complained ___ dizziness.","жаловаться на",["of"],"complain of."],
+    ["prep","suffer from","He suffers ___ asthma.","страдать от",["from"],"suffer from."],
+    ["prep","allergic to","The child is allergic ___ penicillin.","аллергия на",["to"],"allergic to."],
+    ["prep","triggered by","Her migraine was triggered ___ stress.","спровоцирована чем",["by"],"triggered by."],
+    ["prep","pain in","She has a sharp pain ___ her chest.","боль в",["in"],"pain in (the chest)."],
+    ["mm","much","He has too ___ pain to sleep.","pain: неисчисляемое",["much"],"pain, fatigue, swelling не считаются: much."],
+    ["mm","many","How ___ symptoms does she have?","symptoms: исчисляемое",["many"],"symptoms можно посчитать: many."],
+    ["mm","much","There isn't ___ medicine left.","medicine: неисчисляемое",["much"],"medicine не считается: much."],
+    ["mm","many","Were there ___ side effects?","side effects: исчисляемое",["many"],"side effects можно посчитать: many."]
+  ];
+  var ITEMS = RAW.map(function(r){ return {k:r[0], c:r[1], q:r[2], ru:r[3], a:r[4], why:r[5]}; });
+  var N = ITEMS.length, KEY = 'hw2r-v1';
+  var st;
+  function fresh(name){
+    var a = []; for(var k = 0; k < N; k++){ a.push({first:null, last:'', ok1:null, ok:false}); }
+    return {scr:'start', i:0, ans:a, name:name || '', sent:'', startedAt:null, endedAt:null, sentOk:false};
+  }
+  st = fresh('');
+  function $(id){ return document.getElementById(id); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if(s && s.ans && s.ans.length === N){ st = s; } }catch(e){} }
+  function show(id){ ['scr-start','scr-item','scr-sent','scr-done'].forEach(function(x){ $(x).hidden = (x !== id); }); window.scrollTo(0,0); }
+  function progress(p, label){ $('bar').style.width = Math.round(p * 100) + '%'; $('count').textContent = label; }
+  function norm(s){ return (s || '').toLowerCase().replace(/[‘’`´]/g, "'").replace(/[^a-z0-9'\s-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function right(it, v){ var n = norm(v); return !!n && it.a.some(function(x){ return norm(x) === n; }); }
+  function pos(i){ var k = ITEMS[i].k, idx = 0, total = 0; ITEMS.forEach(function(it, j){ if(it.k === k){ total++; if(j < i) idx++; } }); return {idx:idx, total:total}; }
+
+  function renderItem(){
+    var it = ITEMS[st.i], a = st.ans[st.i], g = G[it.k], p = pos(st.i);
+    show('scr-item');
+    progress(0.05 + 0.75 * st.i / N, g.step + ' · ' + (p.idx + 1) + ' из ' + p.total);
+    $('it-tag').textContent = g.tag; $('it-inst').textContent = g.inst;
+    $('it-q').textContent = it.q; $('it-ru').textContent = it.ru ? '(' + it.ru + ')' : '';
+    $('it-ans').value = a.last || '';
+    if(a.ok1 === null){ $('it-fb').hidden = true; $('it-why').hidden = true; $('it-check').textContent = 'Check'; }
+    else { paintFb(it, a); }
+    if(window.matchMedia && !window.matchMedia('(pointer: coarse)').matches){ $('it-ans').focus(); }
+  }
+  function paintFb(it, a){
+    var fb = $('it-fb');
+    if(a.ok){ fb.className = 'fb ok'; fb.textContent = '✓ Верно' + (a.ok1 ? '' : ' (со второй попытки)'); }
+    else { fb.className = 'fb no'; fb.textContent = '✗ Правильно: ' + it.a[0]; }
+    $('it-why').textContent = it.why; $('it-why').hidden = false;
+    $('it-check').textContent = 'Next'; fb.hidden = false;
+  }
+  function check(){
+    var it = ITEMS[st.i], a = st.ans[st.i], v = $('it-ans').value;
+    if(a.ok1 !== null && $('it-check').textContent === 'Next'){ return next(); }
+    if(!norm(v)){ return; }
+    a.last = v.trim(); a.ok = right(it, v);
+    if(a.ok1 === null){ a.first = v.trim(); a.ok1 = a.ok; }
+    save(); paintFb(it, a);
+  }
+  function next(){ if(st.i < N - 1){ st.i++; save(); renderItem(); } else { st.scr = 'sent'; save(); renderSent(); } }
+  function lines(t){ return (t || '').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean); }
+  function renderSent(){ show('scr-sent'); progress(0.9, 'Шаг 5 из 5'); $('sent').value = st.sent || ''; $('sent-n').textContent = lines(st.sent).length; }
+
+  function counts(){
+    var r = {ifw:[0,0], pc:[0,0], prep:[0,0], mm:[0,0]};
+    ITEMS.forEach(function(it, i){ var g = r[it.k]; g[1]++; if(st.ans[i].ok1) g[0]++; });
+    return r;
+  }
+  function summary(){
+    var r = counts(), L = [], d = new Date(st.endedAt || Date.now());
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    L.push('Homework 2 review (errors) — ' + (st.name || 'no name'));
+    L.push('Date: ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()));
+    L.push('First try: if/wish ' + r.ifw[0] + '/' + r.ifw[1] + ' · past ' + r.pc[0] + '/' + r.pc[1] + ' · prepositions ' + r.prep[0] + '/' + r.prep[1] + ' · much/many ' + r.mm[0] + '/' + r.mm[1]);
+    L.push('');
+    L.push('Items (n [label] first answer → OK/X first try; final answer):');
+    ITEMS.forEach(function(it, i){
+      var a = st.ans[i];
+      L.push((i + 1) + ' [' + it.c + '] ' + (a.first === null ? '(skipped)' : JSON.stringify(a.first)) + ' → ' + (a.ok1 ? 'OK' : 'X') + (a.ok1 || a.first === null ? '' : '; final ' + JSON.stringify(a.last)));
+    });
+    L.push('');
+    L.push('Own text (' + lines(st.sent).length + '):');
+    lines(st.sent).forEach(function(s, k){ L.push((k + 1) + '. ' + s); });
+    return L.join('\n');
+  }
+  function send(text){
+    if(!SEND.url){ return Promise.reject('no-url'); }
+    var body = new URLSearchParams();
+    body.append(SEND.fields.name, st.name || 'no name');
+    body.append(SEND.fields.page, 'hw-2-review');
+    body.append(SEND.fields.result, text);
+    return fetch(SEND.url, {method:'POST', mode:'no-cors', body:body});
+  }
+  function renderDone(){
+    var r = counts(), tot = r.ifw[0] + r.pc[0] + r.prep[0] + r.mm[0];
+    show('scr-done'); progress(1, 'Done');
+    $('d-line').textContent = 'Готово! С первой попытки: ' + tot + ' из ' + N + '. If/wish ' + r.ifw[0] + '/' + r.ifw[1] + ', времена ' + r.pc[0] + '/' + r.pc[1] + ', предлоги ' + r.prep[0] + '/' + r.prep[1] + ', much/many ' + r.mm[0] + '/' + r.mm[1] + '.';
+    var text = summary();
+    $('out').value = text; $('copied').hidden = true; $('out').hidden = true;
+    if(st.sentOk){ $('d-send').textContent = 'Результат отправлен. Ничего пересылать не нужно.'; return; }
+    $('d-send').textContent = 'Отправляю результат…';
+    send(text).then(function(){ st.sentOk = true; save(); $('d-send').textContent = 'Результат отправлен. Ничего пересылать не нужно.'; },
+      function(){ $('d-send').textContent = 'Не получилось отправить автоматически. Нажми «Copy my result» и пришли текст в Telegram.'; });
+  }
+
+  $('go').addEventListener('click', function(){ st.name = $('name').value.trim(); if(!st.startedAt) st.startedAt = Date.now(); st.scr = 'item'; save(); renderItem(); });
+  $('it-check').addEventListener('click', check);
+  $('it-ans').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+  $('it-ans').addEventListener('input', function(){ var a = st.ans[st.i]; if(a.ok1 !== null && !a.ok){ $('it-fb').hidden = true; $('it-why').hidden = true; $('it-check').textContent = 'Check'; } });
+  $('it-back').addEventListener('click', function(){ if(st.i > 0){ st.i--; save(); renderItem(); } else { st.scr = 'start'; save(); start(); } });
+  $('sent').addEventListener('input', function(e){ st.sent = e.target.value; $('sent-n').textContent = lines(st.sent).length; save(); });
+  $('sent-back').addEventListener('click', function(){ st.scr = 'item'; st.i = N - 1; save(); renderItem(); });
+  $('finish').addEventListener('click', function(){ st.scr = 'done'; st.endedAt = Date.now(); save(); renderDone(); });
+  $('copy').addEventListener('click', function(){
+    var out = $('out'), text = out.value;
+    function fallback(){ out.hidden = false; out.focus(); out.select(); $('copied').textContent = 'Выдели весь текст ниже и скопируй.'; $('copied').hidden = false; }
+    function done(){ $('copied').textContent = 'Скопировано.'; $('copied').hidden = false; }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); } }catch(e){ fallback(); }
+  });
+  $('again').addEventListener('click', function(){ if(!window.confirm('Начать заново? Ответы будут сброшены.')) return; st = fresh(st.name); save(); start(); });
+  function start(){
+    $('name').value = st.name || '';
+    if(st.scr === 'item') renderItem(); else if(st.scr === 'sent') renderSent(); else if(st.scr === 'done') renderDone();
+    else { show('scr-start'); progress(0, ''); }
+  }
+  load(); start();
+})();
+</script>
+</body>
+</html>
