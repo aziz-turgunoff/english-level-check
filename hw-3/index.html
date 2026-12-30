@@ -82,10 +82,6 @@ textarea.short{min-height:70px}
       <p><b>5.</b> 3 своих предложения (обязательно)</p>
       <p><b>6.</b> Короткий текст и 5 вопросов</p>
     </div>
-    <div class="stack" style="gap:6px">
-      <label for="name">Your name</label>
-      <input type="text" id="name" autocomplete="given-name" placeholder="Your name">
-    </div>
     <p class="hint">В конце результат отправится сам. Ответы сохраняются на этом телефоне, можно закрыть и продолжить позже.</p>
     <div class="nav"><button class="btn primary" id="go" type="button">Начать</button></div>
   </section>
@@ -347,7 +343,7 @@ textarea.short{min-height:70px}
     var r = counts(), L = [], d = new Date(st.endedAt || Date.now());
     function p2(n){ return (n < 10 ? '0' : '') + n; }
     var used = st.startedAt ? Math.floor(((st.endedAt || Date.now()) - st.startedAt) / 1000) : 0;
-    L.push('Homework 3 (examination + treatment) — ' + (st.name || 'no name'));
+    L.push('Homework 3 (examination + treatment)');
     L.push('Date: ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()));
     L.push('Time on page: ' + mmss(used));
     L.push('First try: new words ' + r.p2[0] + '/' + r.p2[1] + ' · review words ' + r.p2r[0] + '/' + r.p2r[1] + ' · case ' + r.p3[0] + '/' + r.p3[1] + ' · if/wish ' + r.p4[0] + '/' + r.p4[1]);
@@ -369,7 +365,7 @@ textarea.short{min-height:70px}
   function send(text){
     if(!SEND.url){ return Promise.reject('no-url'); }
     var body = new URLSearchParams();
-    body.append(SEND.fields.name, st.name || 'no name');
+    body.append(SEND.fields.name, 'student');
     body.append(SEND.fields.page, 'hw-3');
     body.append(SEND.fields.result, text);
     return fetch(SEND.url, {method:'POST', mode:'no-cors', body:body});
@@ -392,7 +388,7 @@ textarea.short{min-height:70px}
   }
 
   $('go').addEventListener('click', function(){
-    st.name = $('name').value.trim(); if(!st.startedAt) st.startedAt = Date.now();
+    if(!st.startedAt) st.startedAt = Date.now();
     st.scr = 'learn'; save(); renderLearn();
   });
   $('learn-next').addEventListener('click', function(){ st.scr = 'item'; save(); renderItem(); });
@@ -423,7 +419,6 @@ textarea.short{min-height:70px}
   });
 
   function start(){
-    $('name').value = st.name || '';
     if(st.scr === 'learn') renderLearn();
     else if(st.scr === 'item') renderItem();
     else if(st.scr === 'sent') renderSent();
