@@ -75,19 +75,20 @@ textarea.short{min-height:70px}
     <h1>Осмотр и лечение</h1>
     <p class="lead">Слова про обследование, анализы и лечение: 20 новых. Плюс повторение того, что было трудно в прошлый раз. После каждого ответа сразу видно, верно или нет. Таймера нет, словарь не нужен: всё есть в списке.</p>
     <div class="card stack">
-      <p><b>1.</b> Список слов (посмотри и повтори вслух)</p>
-      <p><b>2.</b> 25 предложений: 20 новых слов + 5 слов из прошлого задания</p>
-      <p><b>3.</b> Случай пациента: 11 глаголов в нужном времени</p>
-      <p><b>4.</b> If и wish: 7 предложений</p>
-      <p><b>5.</b> 3 своих предложения (обязательно)</p>
-      <p><b>6.</b> Короткий текст и 5 вопросов</p>
+      <p><b>1.</b> Повторение: 38 слов из прошлых заданий (по-русски → по-английски)</p>
+      <p><b>2.</b> Новые слова: список (посмотри и повтори вслух)</p>
+      <p><b>3.</b> 25 предложений: 20 новых слов + 5 трудных из прошлого задания</p>
+      <p><b>4.</b> Случай пациента: 11 глаголов в нужном времени</p>
+      <p><b>5.</b> If и wish: 7 предложений</p>
+      <p><b>6.</b> 3 своих предложения (обязательно)</p>
+      <p><b>7.</b> Короткий текст и 5 вопросов</p>
     </div>
     <p class="hint">В конце результат отправится сам. Ответы сохраняются на этом телефоне, можно закрыть и продолжить позже.</p>
     <div class="nav"><button class="btn primary" id="go" type="button">Начать</button></div>
   </section>
 
   <section id="scr-learn" class="stack" hidden>
-    <span class="tag">Шаг 1 · список</span>
+    <span class="tag">Шаг 2 · новые слова</span>
     <h2>Прочитай каждое слово и пример вслух</h2>
     <div class="card"><table class="list" id="learn-list"></table></div>
     <div class="nav"><button class="btn primary" id="learn-next" type="button">К упражнениям</button></div>
@@ -111,7 +112,7 @@ textarea.short{min-height:70px}
   </section>
 
   <section id="scr-sent" class="stack" hidden>
-    <span class="tag">Шаг 5 · свои предложения</span>
+    <span class="tag">Шаг 6 · свои предложения</span>
     <h2>Напиши 3 предложения про осмотр или лечение пациента, которого ты видела. В каждом одно слово из списка. Без этого шага дальше не пройти.</h2>
     <div class="card hint">
       <p>Перед отправкой проверь:</p>
@@ -131,7 +132,7 @@ textarea.short{min-height:70px}
   </section>
 
   <section id="scr-read" class="stack" hidden>
-    <span class="tag">Шаг 6 · текст</span>
+    <span class="tag">Шаг 7 · текст</span>
     <p class="hint">Учебный текст: придуман для тренировки, это не настоящее исследование.</p>
     <div class="text" id="read-text"></div>
     <div class="stack" id="read-qs"></div>
@@ -181,6 +182,48 @@ textarea.short{min-height:70px}
     ["adverse reaction","нежелательная реакция","Any adverse reaction must be reported."],
     ["prognosis","прогноз (течения болезни)","The prognosis after early treatment is good."],
     ["monitor","наблюдать, контролировать","Nurses monitor the heart rate after surgery."]
+  ];
+  // Part 1: review of the due words from hw-1 and hw-2 (Russian -> English, first letters given).
+  // The first-try result moves each word's box in the tracking sheet (Vocab tab).
+  var RV = [
+    {c:"rv: suffer from", q:"страдать (болезнью)", ru:"s… f…", a:["suffer from"]},
+    {c:"rv: complain of", q:"жаловаться на (симптом)", ru:"c… o…", a:["complain of"]},
+    {c:"rv: be admitted to hospital", q:"поступить в больницу", ru:"be a… to h…", a:["be admitted to hospital","admitted to hospital","be admitted to","admitted to"]},
+    {c:"rv: be diagnosed with", q:"получить диагноз (ей поставили диагноз…)", ru:"be d… w…", a:["be diagnosed with","diagnosed with"]},
+    {c:"rv: be treated with / for", q:"лечить чем / от чего", ru:"be t… w… / f…", a:["be treated with for","treated with for","be treated with","treated with","be treated for","treated for"]},
+    {c:"rv: respond to treatment", q:"реагировать на лечение", ru:"r… to t…", a:["respond to treatment","respond to"]},
+    {c:"rv: refer someone to", q:"направить (пациента) к специалисту", ru:"r… … to", a:["refer to","refer someone to","refer somebody to","refer a patient to","refer the patient to","refer him to","refer her to"]},
+    {c:"rv: be discharged from hospital", q:"выписаться из больницы", ru:"be d… f… h…", a:["be discharged from hospital","discharged from hospital","be discharged from","discharged from"]},
+    {c:"rv: recover from", q:"выздороветь после, оправиться от", ru:"r… f…", a:["recover from"]},
+    {c:"rv: be allergic to", q:"иметь аллергию на", ru:"be a… to", a:["be allergic to","allergic to"]},
+    {c:"rv: be associated with", q:"быть связанным с", ru:"be a… w…", a:["be associated with","associated with"]},
+    {c:"rv: lead to / result in", q:"приводить к", ru:"l… to / r… in", a:["lead to","result in","lead to result in"]},
+    {c:"rv: be caused by", q:"вызываться (чем-л.)", ru:"be c… by", a:["be caused by","caused by"]},
+    {c:"rv: the effect of X on Y", q:"влияние X на Y: the effect of X ___ Y", ru:"одно слово", a:["on"]},
+    {c:"rv: compared with", q:"по сравнению с", ru:"c… w…", a:["compared with","compared to"]},
+    {c:"rv: an increase / a decrease in", q:"снижение давления: a decrease ___ blood pressure", ru:"одно слово", a:["in"]},
+    {c:"rv: be at risk of", q:"быть в группе риска (чего-л.)", ru:"be at r… of", a:["be at risk of","at risk of"]},
+    {c:"rv: according to", q:"согласно, по данным", ru:"a… to", a:["according to"]},
+    {c:"rv: the findings suggest that", q:"результаты позволяют предположить, что", ru:"the f… s… that", a:["the findings suggest that","findings suggest that"]},
+    {c:"rv: be involved in", q:"участвовать в, быть задействованным в", ru:"be i… in", a:["be involved in","involved in"]},
+    {c:"rv: afraid of", q:"бояться", ru:"a… of", a:["afraid of","be afraid of"]},
+    {c:"rv: explain to someone", q:"объяснить кому-то", ru:"e… to", a:["explain to","explain to someone","explain to somebody"]},
+    {c:"rv: apologise for", q:"извиниться за", ru:"a… f…", a:["apologise for","apologize for"]},
+    {c:"rv: symptom", q:"симптом", ru:"s…", a:["symptom"]},
+    {c:"rv: sharp pain / dull pain", q:"тупая боль", ru:"d… p…", a:["dull pain"]},
+    {c:"rv: swelling", q:"отёк, припухлость", ru:"s…", a:["swelling"]},
+    {c:"rv: rash", q:"сыпь", ru:"r…", a:["rash"]},
+    {c:"rv: fatigue", q:"усталость, слабость", ru:"f…", a:["fatigue"]},
+    {c:"rv: shortness of breath", q:"одышка", ru:"s… of b…", a:["shortness of breath"]},
+    {c:"rv: itching / itchy", q:"зудящий", ru:"i…", a:["itchy"]},
+    {c:"rv: onset", q:"начало (болезни, симптома)", ru:"o…", a:["onset"]},
+    {c:"rv: last", q:"длиться", ru:"l…", a:["last"]},
+    {c:"rv: persist", q:"сохраняться, не проходить", ru:"p…", a:["persist"]},
+    {c:"rv: get worse", q:"ухудшаться", ru:"get w…", a:["get worse"]},
+    {c:"rv: improve", q:"улучшаться", ru:"i…", a:["improve"]},
+    {c:"rv: radiate to", q:"отдавать (о боли) в", ru:"r… to", a:["radiate to"]},
+    {c:"rv: side effect", q:"побочный эффект", ru:"s… e…", a:["side effect"]},
+    {c:"rv: medical history / family history", q:"семейный анамнез", ru:"f… h…", a:["family history"]}
   ];
   // Part 2: type the whole word; the first letter is given. 20 new words, then 5 hw-2 words she misspelled or missed.
   var P2 = [
@@ -238,14 +281,16 @@ textarea.short{min-height:70px}
     {c:"if present (2nd cond.)", q:"If I ___ (have) more free time now, I would read more articles.", ru:"про сейчас", a:["had"]}
   ];
   var GROUPS = {
-    p2:{step:'Шаг 2', tag:'Шаг 2 · новые слова', inst:'Впиши слово целиком. Первая буква подсказана, в скобках подсказка по форме.'},
-    p2r:{step:'Шаг 2', tag:'Шаг 2 · повторение из прошлого задания', inst:'Эти слова в прошлый раз не получились. Внимательно с написанием.'},
-    p3:{step:'Шаг 3', tag:'Шаг 3 · случай пациента', inst:'Впиши глагол в нужном времени. While + длительное действие = past continuous. То, что было раньше, = past perfect (had + V3). Где нужно, пассив: was done.'},
-    p4:{step:'Шаг 4', tag:'Шаг 4 · if и wish', inst:'Про прошлое: if + had + V3, а в результате would have + V3. Про сейчас: past simple.'}
+    rv:{step:'Шаг 1', tag:'Шаг 1 · повторение слов', inst:'Напиши по-английски. Подсказка: первые буквы. Не помнишь — напиши как думаешь, потом увидишь правильный ответ.'},
+    p2:{step:'Шаг 3', tag:'Шаг 3 · новые слова', inst:'Впиши слово целиком. Первая буква подсказана, в скобках подсказка по форме.'},
+    p2r:{step:'Шаг 3', tag:'Шаг 3 · трудные слова из прошлого задания', inst:'Эти слова в прошлый раз не получились. Внимательно с написанием.'},
+    p3:{step:'Шаг 4', tag:'Шаг 4 · случай пациента', inst:'Впиши глагол в нужном времени. While + длительное действие = past continuous. То, что было раньше, = past perfect (had + V3). Где нужно, пассив: was done.'},
+    p4:{step:'Шаг 5', tag:'Шаг 5 · if и wish', inst:'Про прошлое: if + had + V3, а в результате would have + V3. Про сейчас: past simple.'}
   };
   function tagged(k, arr){ return arr.map(function(x){ return {k:k, c:x.c, q:x.q, ru:x.ru || '', a:x.a}; }); }
-  var ITEMS = tagged('p2', P2).concat(tagged('p2r', P2R), tagged('p3', P3), tagged('p4', P4));
-  var N = ITEMS.length, KEY = 'hw3-v1', MIN_SENT = 3;
+  var ITEMS = tagged('rv', RV).concat(tagged('p2', P2), tagged('p2r', P2R), tagged('p3', P3), tagged('p4', P4));
+  var FIRST_NEW = RV.length;
+  var N = ITEMS.length, KEY = 'hw3-v2', MIN_SENT = 3;
   var READ_TEXT = "<b>Background.</b> Pneumonia is a common reason for hospital admission in adults. <b>Methods.</b> We reviewed 200 adults who were admitted with pneumonia. All patients had a chest X-ray and blood tests on admission. <b>Results.</b> Most patients were treated with a five-day course of antibiotics. Patients who received the first dose within four hours stayed in hospital for a shorter time. Adverse reactions were rare. <b>Conclusion.</b> Early treatment was associated with faster recovery, and the prognosis was good for most patients.";
   var READ_QS = ["Which tests did all patients have on admission?", "How long was the usual course of antibiotics?", "Which patients stayed in hospital for a shorter time?", "Were adverse reactions common?", "Find six words from the list in the text."];
 
@@ -274,7 +319,7 @@ textarea.short{min-height:70px}
   }
 
   function renderLearn(){
-    show('scr-learn'); progress(0.05, 'Шаг 1 из 6');
+    show('scr-learn'); progress(0.35, 'Шаг 2 из 7');
     var t = $('learn-list'); t.textContent = '';
     CHUNKS.forEach(function(c){
       var tr = document.createElement('tr'), td = document.createElement('td');
@@ -288,7 +333,7 @@ textarea.short{min-height:70px}
   function renderItem(){
     var it = ITEMS[st.i], a = st.ans[st.i], g = GROUPS[it.k], p = pos(st.i);
     show('scr-item');
-    progress(0.1 + 0.6 * st.i / N, g.step + ' · ' + (p.idx + 1) + ' из ' + p.total);
+    progress(0.05 + 0.75 * st.i / N, g.step + ' · ' + (p.idx + 1) + ' из ' + p.total);
     $('it-tag').textContent = g.tag;
     $('it-inst').textContent = g.inst;
     var cs = $('it-case'); if(it.k === 'p3'){ cs.textContent = CASE_TEXT; cs.hidden = false; } else { cs.hidden = true; }
@@ -315,14 +360,15 @@ textarea.short{min-height:70px}
     save(); paintFb(it, a);
   }
   function next(){
+    if(st.i === FIRST_NEW - 1){ st.i++; st.scr = 'learn'; save(); renderLearn(); return; }
     if(st.i < N - 1){ st.i++; save(); renderItem(); } else { st.scr = 'sent'; save(); renderSent(); }
   }
 
   function lines(t){ return (t || '').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean); }
   function paintSent(){ var n = lines(st.sent).length; $('sent-n').textContent = n; $('sent-next').disabled = n < MIN_SENT; }
-  function renderSent(){ show('scr-sent'); progress(0.75, 'Шаг 5 из 6'); $('sent').value = st.sent || ''; paintSent(); }
+  function renderSent(){ show('scr-sent'); progress(0.85, 'Шаг 6 из 7'); $('sent').value = st.sent || ''; paintSent(); }
   function renderRead(){
-    show('scr-read'); progress(0.9, 'Шаг 6 из 6');
+    show('scr-read'); progress(0.93, 'Шаг 7 из 7');
     $('read-text').innerHTML = READ_TEXT;
     var box = $('read-qs'); box.textContent = '';
     READ_QS.forEach(function(q, k){
@@ -335,7 +381,7 @@ textarea.short{min-height:70px}
   }
 
   function counts(){
-    var r = {p2:[0,0], p2r:[0,0], p3:[0,0], p4:[0,0]};
+    var r = {rv:[0,0], p2:[0,0], p2r:[0,0], p3:[0,0], p4:[0,0]};
     ITEMS.forEach(function(it, i){ var g = r[it.k]; g[1]++; if(st.ans[i].ok1) g[0]++; });
     return r;
   }
@@ -346,7 +392,7 @@ textarea.short{min-height:70px}
     L.push('Homework 3 (examination + treatment)');
     L.push('Date: ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()));
     L.push('Time on page: ' + mmss(used));
-    L.push('First try: new words ' + r.p2[0] + '/' + r.p2[1] + ' · review words ' + r.p2r[0] + '/' + r.p2r[1] + ' · case ' + r.p3[0] + '/' + r.p3[1] + ' · if/wish ' + r.p4[0] + '/' + r.p4[1]);
+    L.push('First try: review of old words ' + r.rv[0] + '/' + r.rv[1] + ' · new words ' + r.p2[0] + '/' + r.p2[1] + ' · hard words from hw-2 ' + r.p2r[0] + '/' + r.p2r[1] + ' · case ' + r.p3[0] + '/' + r.p3[1] + ' · if/wish ' + r.p4[0] + '/' + r.p4[1]);
     L.push('');
     L.push('Items (n [label] first answer → OK/X first try; final answer):');
     ITEMS.forEach(function(it, i){
@@ -374,7 +420,7 @@ textarea.short{min-height:70px}
   function renderDone(){
     var r = counts();
     show('scr-done'); progress(1, 'Done');
-    $('d-line').textContent = 'Готово! С первой попытки: новые слова ' + r.p2[0] + ' из ' + r.p2[1] + ', повторение ' + r.p2r[0] + ' из ' + r.p2r[1] + ', случай пациента ' + r.p3[0] + ' из ' + r.p3[1] + ', if/wish ' + r.p4[0] + ' из ' + r.p4[1] + '.';
+    $('d-line').textContent = 'Готово! С первой попытки: повторение ' + r.rv[0] + ' из ' + r.rv[1] + ', новые слова ' + r.p2[0] + ' из ' + r.p2[1] + ', трудные слова ' + r.p2r[0] + ' из ' + r.p2r[1] + ', случай пациента ' + r.p3[0] + ' из ' + r.p3[1] + ', if/wish ' + r.p4[0] + ' из ' + r.p4[1] + '.';
     var text = summary();
     $('out').value = text; $('copied').hidden = true; $('out').hidden = true;
     if(st.sentOk){ $('d-send').textContent = 'Результат отправлен. Ничего пересылать не нужно.'; return; }
@@ -389,9 +435,9 @@ textarea.short{min-height:70px}
 
   $('go').addEventListener('click', function(){
     if(!st.startedAt) st.startedAt = Date.now();
-    st.scr = 'learn'; save(); renderLearn();
+    st.scr = 'item'; st.i = 0; save(); renderItem();
   });
-  $('learn-next').addEventListener('click', function(){ st.scr = 'item'; save(); renderItem(); });
+  $('learn-next').addEventListener('click', function(){ st.scr = 'item'; st.i = FIRST_NEW; save(); renderItem(); });
   $('it-check').addEventListener('click', check);
   $('it-ans').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
   // After a wrong answer, editing the field allows another try.
@@ -400,7 +446,8 @@ textarea.short{min-height:70px}
     if(a.ok1 !== null && !a.ok){ $('it-fb').hidden = true; $('it-check').textContent = 'Check'; }
   });
   $('it-back').addEventListener('click', function(){
-    if(st.i > 0){ st.i--; save(); renderItem(); } else { st.scr = 'learn'; save(); renderLearn(); }
+    if(st.i === FIRST_NEW){ st.scr = 'learn'; save(); renderLearn(); }
+    else if(st.i > 0){ st.i--; save(); renderItem(); }
   });
   $('sent').addEventListener('input', function(e){ st.sent = e.target.value; paintSent(); save(); });
   $('sent-back').addEventListener('click', function(){ st.scr = 'item'; st.i = N - 1; save(); renderItem(); });
