@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical English 3</title>
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* Same booklet column as hw-1 and hw-2. Learning mode: instant feedback, no timer. */
+:root{
+  --bg:#f3f5fa; --card:#ffffff; --fg:#141b2d; --muted:#5b6478; --line:#d6dbe8;
+  --accent:#2447d6; --accent-ink:#ffffff; --accent-soft:#e4e9fc;
+  --good:#12784a; --good-soft:#dff3e8; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --font:"Segoe UI","Inter",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1220; --card:#171d30; --fg:#eaeefb; --muted:#9aa4bd; --line:#2b3350;
+    --accent:#7d97ff; --accent-ink:#0b1022; --accent-soft:#222c52;
+    --good:#5fd39a; --good-soft:#143524; --bad:#ff8f86; --bad-soft:#40201e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:17px}
+.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 0}
+h2{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}
+.lead{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.qtext{font-size:20px;line-height:1.45;font-weight:500}
+.hintru{color:var(--muted);font-size:15px}
+.nav{display:flex;gap:10px}
+.btn{font:inherit;font-weight:600;min-height:52px;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;flex:1}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{flex:0 0 auto;min-width:96px}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{font-weight:600;font-size:14px}
+input[type=text],textarea{font:inherit;font-size:18px;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea.short{min-height:70px}
+.fb{border-radius:12px;padding:10px 14px;font-weight:600}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.list{width:100%;border-collapse:collapse;font-size:15px}
+.list td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+.list b{color:var(--accent)}
+.list .ex{display:block;color:var(--muted);font-style:italic;font-size:14px}
+.text{font-size:16px;line-height:1.65;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.hint{font-size:14px;color:var(--muted)}
+.check li{margin:2px 0}
+.out{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:150px}
+.okmsg{color:var(--good);font-weight:600;font-size:14px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><span class="brand">Medical English 3</span><span class="count" id="count"></span></div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+  <section id="scr-start" class="stack">
+    <span class="tag">Домашнее задание · медицинский английский</span>
+    <h1>Осмотр и лечение</h1>
+    <p class="lead">Слова про обследование, анализы и лечение: 20 новых. Плюс повторение того, что было трудно в прошлый раз. После каждого ответа сразу видно, верно или нет. Таймера нет, словарь не нужен: всё есть в списке.</p>
+    <div class="card stack">
+      <p><b>1.</b> Список слов (посмотри и повтори вслух)</p>
+      <p><b>2.</b> 25 предложений: 20 новых слов + 5 слов из прошлого задания</p>
+      <p><b>3.</b> Случай пациента: 11 глаголов в нужном времени</p>
+      <p><b>4.</b> If и wish: 7 предложений</p>
+      <p><b>5.</b> 3 своих предложения (обязательно)</p>
+      <p><b>6.</b> Короткий текст и 5 вопросов</p>
+    </div>
+    <div class="stack" style="gap:6px">
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="given-name" placeholder="Your name">
+    </div>
+    <p class="hint">В конце результат отправится сам. Ответы сохраняются на этом телефоне, можно закрыть и продолжить позже.</p>
+    <div class="nav"><button class="btn primary" id="go" type="button">Начать</button></div>
+  </section>
+
+  <section id="scr-learn" class="stack" hidden>
+    <span class="tag">Шаг 1 · список</span>
+    <h2>Прочитай каждое слово и пример вслух</h2>
+    <div class="card"><table class="list" id="learn-list"></table></div>
+    <div class="nav"><button class="btn primary" id="learn-next" type="button">К упражнениям</button></div>
+  </section>
+
+  <section id="scr-item" class="stack" hidden>
+    <span class="tag" id="it-tag"></span>
+    <p class="hint" id="it-inst"></p>
+    <div class="text" id="it-case" hidden></div>
+    <p class="qtext" id="it-q"></p>
+    <p class="hintru" id="it-ru"></p>
+    <div class="stack" style="gap:6px">
+      <label for="it-ans">Your answer</label>
+      <input type="text" id="it-ans" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    </div>
+    <div class="fb" id="it-fb" role="status" hidden></div>
+    <div class="nav">
+      <button class="btn small" id="it-back" type="button">Back</button>
+      <button class="btn primary" id="it-check" type="button">Check</button>
+    </div>
+  </section>
+
+  <section id="scr-sent" class="stack" hidden>
+    <span class="tag">Шаг 5 · свои предложения</span>
+    <h2>Напиши 3 предложения про осмотр или лечение пациента, которого ты видела. В каждом одно слово из списка. Без этого шага дальше не пройти.</h2>
+    <div class="card hint">
+      <p>Перед отправкой проверь:</p>
+      <ul class="check">
+        <li>пробел после запятой и точки</li>
+        <li>I'm, а не Im</li>
+        <li>a / an перед существительным в единственном числе</li>
+        <li>прошедшее время: was examining, had never had, was prescribed</li>
+      </ul>
+    </div>
+    <textarea id="sent" placeholder="One sentence per line…" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <p class="hint"><span id="sent-n">0</span> of 3 sentences. Без имён пациентов.</p>
+    <div class="nav">
+      <button class="btn small" id="sent-back" type="button">Back</button>
+      <button class="btn primary" id="sent-next" type="button">Next</button>
+    </div>
+  </section>
+
+  <section id="scr-read" class="stack" hidden>
+    <span class="tag">Шаг 6 · текст</span>
+    <p class="hint">Учебный текст: придуман для тренировки, это не настоящее исследование.</p>
+    <div class="text" id="read-text"></div>
+    <div class="stack" id="read-qs"></div>
+    <div class="nav">
+      <button class="btn small" id="read-back" type="button">Back</button>
+      <button class="btn primary" id="finish" type="button">Finish</button>
+    </div>
+  </section>
+
+  <section id="scr-done" class="stack" hidden>
+    <span class="tag">Готово</span>
+    <h2 id="d-line"></h2>
+    <div class="card stack">
+      <p id="d-send" class="hint"></p>
+      <div class="nav"><button class="btn" id="copy" type="button">Copy my result</button></div>
+      <p class="okmsg" id="copied" hidden>Скопировано.</p>
+      <textarea class="out" id="out" readonly hidden></textarea>
+    </div>
+    <p class="hint"><b>Ещё одно:</b> запиши голосовое ~1 минута и отправь в Telegram: как проходил осмотр пациента (без имён), какие анализы назначили и какое лечение.</p>
+    <p class="hint">Повторяй слова по 5 минут в день: закрой английский, скажи по русскому.</p>
+    <div class="nav"><button class="btn" id="again" type="button">Start again</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // Sending is configured at build time. Empty url = no sending, copy only.
+  var SEND = /*SEND*/{"url": "https://docs.google.com/forms/d/e/1FAIpQLSd968EfxTv5CFF2CqTvADmhv_qySAQhNb4Hjroog1z36cTEew/formResponse", "fields": {"name": "entry.163626558", "page": "entry.1875737217", "result": "entry.1034914174"}}/*ENDSEND*/;
+  var CHUNKS = [
+    ["examine","осматривать (пациента)","The doctor examined the patient's abdomen."],
+    ["physical examination","физикальный осмотр","A physical examination showed no swelling."],
+    ["blood test","анализ крови","A blood test checks the haemoglobin level."],
+    ["X-ray","рентген","The X-ray showed a broken wrist."],
+    ["scan (CT / MRI scan)","снимок (КТ / МРТ)","An MRI scan of the brain was normal."],
+    ["ultrasound","УЗИ","An ultrasound is safe in pregnancy."],
+    ["abnormal","с отклонением от нормы","Her ECG was abnormal."],
+    ["diagnosis","диагноз","The diagnosis was confirmed by a blood test."],
+    ["prescribe","назначать (лекарство)","The GP prescribed antibiotics for seven days."],
+    ["prescription","рецепт","This drug is available only on prescription."],
+    ["dose","доза","The dose depends on the patient's weight."],
+    ["course (of treatment)","курс (лечения)","A course of physiotherapy helped her back."],
+    ["injection","укол, инъекция","Insulin is given by injection."],
+    ["surgery","операция, хирургическое лечение","He had surgery on his knee last year."],
+    ["recovery","выздоровление, восстановление","Recovery after a hip operation takes weeks."],
+    ["follow-up","повторный приём, наблюдение","She has a follow-up visit next month."],
+    ["contraindication","противопоказание","Kidney failure is a contraindication to this drug."],
+    ["adverse reaction","нежелательная реакция","Any adverse reaction must be reported."],
+    ["prognosis","прогноз (течения болезни)","The prognosis after early treatment is good."],
+    ["monitor","наблюдать, контролировать","Nurses monitor the heart rate after surgery."]
+  ];
+  // Part 2: type the whole word; the first letter is given. 20 new words, then 5 hw-2 words she misspelled or missed.
+  var P2 = [
+    {c:"examine", q:"The doctor e____ her chest and listened to her heart.", ru:"осмотрел (прошедшее время)", a:["examined"]},
+    {c:"physical examination", q:"On physical e____, the abdomen was soft and not tender.", ru:"осмотр", a:["examination"]},
+    {c:"blood test", q:"A blood t____ showed a high glucose level.", ru:"анализ", a:["test"]},
+    {c:"X-ray", q:"A chest X-____ showed signs of pneumonia.", ru:"рентген (впиши всё слово: X-...)", a:["x-ray","xray","x ray","ray"]},
+    {c:"scan", q:"A CT s____ of the head was normal.", ru:"снимок", a:["scan"]},
+    {c:"ultrasound", q:"An u____ of the abdomen showed gallstones.", ru:"УЗИ", a:["ultrasound"]},
+    {c:"abnormal", q:"His liver tests were a____, so we repeated them a week later.", ru:"с отклонением от нормы", a:["abnormal"]},
+    {c:"diagnosis", q:"The final d____ was appendicitis.", ru:"диагноз", a:["diagnosis"]},
+    {c:"prescribe", q:"The GP p____ an inhaler for her asthma.", ru:"назначил (прошедшее время)", a:["prescribed"]},
+    {c:"prescription", q:"You cannot buy this drug without a p____.", ru:"рецепт", a:["prescription"]},
+    {c:"dose", q:"For children, the d____ depends on body weight.", ru:"доза", a:["dose","dosage"]},
+    {c:"course", q:"Please finish the whole c____ of antibiotics, even if you feel better.", ru:"курс", a:["course"]},
+    {c:"injection", q:"The nurse gave him an i____ in the arm.", ru:"укол", a:["injection"]},
+    {c:"surgery", q:"He needed s____ to remove his appendix.", ru:"операция", a:["surgery"]},
+    {c:"recovery", q:"Her r____ after the operation was quick.", ru:"восстановление", a:["recovery"]},
+    {c:"follow-up", q:"Come back for a f____ appointment in two weeks.", ru:"повторный (приём)", a:["follow-up","follow up","followup"]},
+    {c:"contraindication", q:"Pregnancy is a c____ to this drug: it must not be used.", ru:"противопоказание", a:["contraindication"]},
+    {c:"adverse reaction", q:"She had an a____ reaction to the contrast dye.", ru:"нежелательная", a:["adverse"]},
+    {c:"prognosis", q:"With early treatment, the p____ is good.", ru:"прогноз", a:["prognosis"]},
+    {c:"monitor", q:"We need to m____ his blood pressure every day.", ru:"контролировать", a:["monitor"]}
+  ];
+  var P2R = [
+    {c:"review: nausea", q:"This drug may cause n____, so take it after food.", ru:"тошнота (nau-sea)", a:["nausea"]},
+    {c:"review: dizziness", q:"Low blood pressure can cause d____ when you stand up.", ru:"головокружение (две s в конце)", a:["dizziness"]},
+    {c:"review: numbness", q:"He felt n____ and tingling in his left hand.", ru:"онемение (numb + ness)", a:["numbness"]},
+    {c:"review: be relieved by", q:"Her back pain is r____ by warm baths.", ru:"облегчается", a:["relieved"]},
+    {c:"review: be triggered by", q:"His migraines are t____ by bright light.", ru:"провоцируются", a:["triggered"]}
+  ];
+  // Part 3: while + past continuous, past perfect (not present perfect), passive. Her hw-2 errors.
+  var CASE_TEXT = "A 35-year-old teacher (1 come) ___ to the clinic because she (2 feel) ___ tired for two months. While the doctor (3 examine) ___ her, he (4 notice) ___ that she was very pale. She (5 never / have) ___ a blood test before. A blood test (6 do) ___, and it (7 show) ___ low haemoglobin. While she (8 wait) ___ for the results, she (9 read) ___ about anaemia online. She (10 prescribe) ___ iron tablets, and at the follow-up visit she said that she (11 feel) ___ much better.";
+  var P3 = [
+    {c:"case 1 past simple", q:"A 35-year-old teacher (1 come) ___ to the clinic", a:["came"]},
+    {c:"case 2 past perfect", q:"because she (2 feel) ___ tired for two months.", ru:"до прихода к врачу", a:["had felt","had been feeling"]},
+    {c:"case 3 past cont.", q:"While the doctor (3 examine) ___ her,", a:["was examining"]},
+    {c:"case 4 past simple", q:"he (4 notice) ___ that she was very pale.", a:["noticed"]},
+    {c:"case 5 past perfect", q:"She (5 never / have) ___ a blood test before.", a:["had never had"]},
+    {c:"case 6 passive", q:"A blood test (6 do) ___,", a:["was done"]},
+    {c:"case 7 past simple", q:"and it (7 show) ___ low haemoglobin.", a:["showed"]},
+    {c:"case 8 past cont.", q:"While she (8 wait) ___ for the results,", a:["was waiting"]},
+    {c:"case 9 past simple", q:"she (9 read) ___ about anaemia online.", a:["read","was reading"]},
+    {c:"case 10 passive", q:"She (10 prescribe) ___ iron tablets,", a:["was prescribed"]},
+    {c:"case 11 past simple", q:"she said that she (11 feel) ___ much better.", a:["felt","was feeling"]}
+  ];
+  // Part 4: if / wish. Most items drill the result part "would have + V3", which she still misses.
+  var P4 = [
+    {c:"if past result", q:"He didn't come to the follow-up. If he had come, we ___ (notice) the problem earlier.", ru:"про прошлое, 3 слова", a:["would have noticed","could have noticed"]},
+    {c:"if past (3rd cond.)", q:"She didn't finish the course. If she ___ (finish) it, the infection wouldn't have come back.", ru:"про прошлое", a:["had finished"]},
+    {c:"wish present", q:"I wish I ___ (know) all the doses by heart.", ru:"про сейчас", a:["knew"]},
+    {c:"wish past", q:"I wish I ___ (ask) the doctor about side effects yesterday.", ru:"про прошлое", a:["had asked"]},
+    {c:"if past result", q:"If the X-ray had been normal, he ___ (go) home the same day.", ru:"про прошлое, 3 слова", a:["would have gone","could have gone"]},
+    {c:"if past result neg.", q:"If they hadn't done the scan, they ___ (not / find) the tumour.", ru:"про прошлое, отрицание", a:["wouldn't have found","would not have found"]},
+    {c:"if present (2nd cond.)", q:"If I ___ (have) more free time now, I would read more articles.", ru:"про сейчас", a:["had"]}
+  ];
+  var GROUPS = {
+    p2:{step:'Шаг 2', tag:'Шаг 2 · новые слова', inst:'Впиши слово целиком. Первая буква подсказана, в скобках подсказка по форме.'},
+    p2r:{step:'Шаг 2', tag:'Шаг 2 · повторение из прошлого задания', inst:'Эти слова в прошлый раз не получились. Внимательно с написанием.'},
+    p3:{step:'Шаг 3', tag:'Шаг 3 · случай пациента', inst:'Впиши глагол в нужном времени. While + длительное действие = past continuous. То, что было раньше, = past perfect (had + V3). Где нужно, пассив: was done.'},
+    p4:{step:'Шаг 4', tag:'Шаг 4 · if и wish', inst:'Про прошлое: if + had + V3, а в результате would have + V3. Про сейчас: past simple.'}
+  };
+  function tagged(k, arr){ return arr.map(function(x){ return {k:k, c:x.c, q:x.q, ru:x.ru || '', a:x.a}; }); }
+  var ITEMS = tagged('p2', P2).concat(tagged('p2r', P2R), tagged('p3', P3), tagged('p4', P4));
+  var N = ITEMS.length, KEY = 'hw3-v1', MIN_SENT = 3;
+  var READ_TEXT = "<b>Background.</b> Pneumonia is a common reason for hospital admission in adults. <b>Methods.</b> We reviewed 200 adults who were admitted with pneumonia. All patients had a chest X-ray and blood tests on admission. <b>Results.</b> Most patients were treated with a five-day course of antibiotics. Patients who received the first dose within four hours stayed in hospital for a shorter time. Adverse reactions were rare. <b>Conclusion.</b> Early treatment was associated with faster recovery, and the prognosis was good for most patients.";
+  var READ_QS = ["Which tests did all patients have on admission?", "How long was the usual course of antibiotics?", "Which patients stayed in hospital for a shorter time?", "Were adverse reactions common?", "Find six words from the list in the text."];
+
+  var st;
+  function fresh(name){
+    var a = []; for(var k = 0; k < N; k++){ a.push({first:null, last:'', ok1:null, ok:false}); }
+    return {scr:'start', i:0, ans:a, name:name || '', sent:'', read:READ_QS.map(function(){ return ''; }), startedAt:null, endedAt:null, sentOk:false};
+  }
+  st = fresh('');
+  function $(id){ return document.getElementById(id); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+  function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if(s && s.ans && s.ans.length === N){ st = s; } }catch(e){} }
+  function show(id){ ['scr-start','scr-learn','scr-item','scr-sent','scr-read','scr-done'].forEach(function(x){ $(x).hidden = (x !== id); }); window.scrollTo(0,0); }
+  function progress(p, label){ $('bar').style.width = Math.round(p * 100) + '%'; $('count').textContent = label; }
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[‘’`´]/g, "'")
+      .replace(/[^a-z0-9'\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function right(it, v){ var n = norm(v); return !!n && it.a.some(function(x){ return norm(x) === n; }); }
+  function mmss(s){ var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  // Position of item i inside its own group: {idx, total}.
+  function pos(i){
+    var k = ITEMS[i].k, idx = 0, total = 0;
+    ITEMS.forEach(function(it, j){ if(it.k === k){ total++; if(j < i) idx++; } });
+    return {idx:idx, total:total};
+  }
+
+  function renderLearn(){
+    show('scr-learn'); progress(0.05, 'Шаг 1 из 6');
+    var t = $('learn-list'); t.textContent = '';
+    CHUNKS.forEach(function(c){
+      var tr = document.createElement('tr'), td = document.createElement('td');
+      var b = document.createElement('b'); b.textContent = c[0];
+      var ru = document.createTextNode(' — ' + c[1]);
+      var ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = c[2];
+      td.appendChild(b); td.appendChild(ru); td.appendChild(ex); tr.appendChild(td); t.appendChild(tr);
+    });
+  }
+
+  function renderItem(){
+    var it = ITEMS[st.i], a = st.ans[st.i], g = GROUPS[it.k], p = pos(st.i);
+    show('scr-item');
+    progress(0.1 + 0.6 * st.i / N, g.step + ' · ' + (p.idx + 1) + ' из ' + p.total);
+    $('it-tag').textContent = g.tag;
+    $('it-inst').textContent = g.inst;
+    var cs = $('it-case'); if(it.k === 'p3'){ cs.textContent = CASE_TEXT; cs.hidden = false; } else { cs.hidden = true; }
+    $('it-q').textContent = it.q;
+    $('it-ru').textContent = it.ru ? '(' + it.ru + ')' : '';
+    $('it-ans').value = a.last || '';
+    if(a.ok1 === null){ $('it-fb').hidden = true; $('it-check').textContent = 'Check'; }
+    else { paintFb(it, a); }
+    if(window.matchMedia && !window.matchMedia('(pointer: coarse)').matches){ $('it-ans').focus(); }
+  }
+  function paintFb(it, a){
+    var fb = $('it-fb');
+    if(a.ok){ fb.className = 'fb ok'; fb.textContent = '✓ Верно' + (a.ok1 ? '' : ' (со второй попытки)'); }
+    else { fb.className = 'fb no'; fb.textContent = '✗ Правильно: ' + it.a[0]; }
+    $('it-check').textContent = 'Next';
+    fb.hidden = false;
+  }
+  function check(){
+    var it = ITEMS[st.i], a = st.ans[st.i], v = $('it-ans').value;
+    if(a.ok1 !== null && ($('it-check').textContent === 'Next')){ return next(); }
+    if(!norm(v)){ return; }
+    a.last = v.trim(); a.ok = right(it, v);
+    if(a.ok1 === null){ a.first = v.trim(); a.ok1 = a.ok; }
+    save(); paintFb(it, a);
+  }
+  function next(){
+    if(st.i < N - 1){ st.i++; save(); renderItem(); } else { st.scr = 'sent'; save(); renderSent(); }
+  }
+
+  function lines(t){ return (t || '').split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean); }
+  function paintSent(){ var n = lines(st.sent).length; $('sent-n').textContent = n; $('sent-next').disabled = n < MIN_SENT; }
+  function renderSent(){ show('scr-sent'); progress(0.75, 'Шаг 5 из 6'); $('sent').value = st.sent || ''; paintSent(); }
+  function renderRead(){
+    show('scr-read'); progress(0.9, 'Шаг 6 из 6');
+    $('read-text').innerHTML = READ_TEXT;
+    var box = $('read-qs'); box.textContent = '';
+    READ_QS.forEach(function(q, k){
+      var w = document.createElement('div'); w.className = 'stack'; w.style.gap = '6px';
+      var l = document.createElement('label'); l.textContent = (k + 1) + '. ' + q; l.htmlFor = 'rq' + k;
+      var ta = document.createElement('textarea'); ta.className = 'short'; ta.id = 'rq' + k; ta.value = st.read[k] || '';
+      ta.addEventListener('input', function(){ st.read[k] = ta.value; save(); });
+      w.appendChild(l); w.appendChild(ta); box.appendChild(w);
+    });
+  }
+
+  function counts(){
+    var r = {p2:[0,0], p2r:[0,0], p3:[0,0], p4:[0,0]};
+    ITEMS.forEach(function(it, i){ var g = r[it.k]; g[1]++; if(st.ans[i].ok1) g[0]++; });
+    return r;
+  }
+  function summary(){
+    var r = counts(), L = [], d = new Date(st.endedAt || Date.now());
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    var used = st.startedAt ? Math.floor(((st.endedAt || Date.now()) - st.startedAt) / 1000) : 0;
+    L.push('Homework 3 (examination + treatment) — ' + (st.name || 'no name'));
+    L.push('Date: ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()));
+    L.push('Time on page: ' + mmss(used));
+    L.push('First try: new words ' + r.p2[0] + '/' + r.p2[1] + ' · review words ' + r.p2r[0] + '/' + r.p2r[1] + ' · case ' + r.p3[0] + '/' + r.p3[1] + ' · if/wish ' + r.p4[0] + '/' + r.p4[1]);
+    L.push('');
+    L.push('Items (n [label] first answer → OK/X first try; final answer):');
+    ITEMS.forEach(function(it, i){
+      var a = st.ans[i];
+      L.push((i + 1) + ' [' + it.c + '] ' + (a.first === null ? '(skipped)' : JSON.stringify(a.first)) + ' → ' + (a.ok1 ? 'OK' : 'X') + (a.ok1 || a.first === null ? '' : '; final ' + JSON.stringify(a.last)));
+    });
+    L.push('');
+    L.push('Own sentences (' + lines(st.sent).length + '):');
+    lines(st.sent).forEach(function(s, k){ L.push((k + 1) + '. ' + s); });
+    L.push('');
+    L.push('Reading:');
+    READ_QS.forEach(function(q, k){ L.push('Q' + (k + 1) + ' ' + q + ' — ' + ((st.read[k] || '').trim() || '(blank)')); });
+    return L.join('\n');
+  }
+
+  function send(text){
+    if(!SEND.url){ return Promise.reject('no-url'); }
+    var body = new URLSearchParams();
+    body.append(SEND.fields.name, st.name || 'no name');
+    body.append(SEND.fields.page, 'hw-3');
+    body.append(SEND.fields.result, text);
+    return fetch(SEND.url, {method:'POST', mode:'no-cors', body:body});
+  }
+
+  function renderDone(){
+    var r = counts();
+    show('scr-done'); progress(1, 'Done');
+    $('d-line').textContent = 'Готово! С первой попытки: новые слова ' + r.p2[0] + ' из ' + r.p2[1] + ', повторение ' + r.p2r[0] + ' из ' + r.p2r[1] + ', случай пациента ' + r.p3[0] + ' из ' + r.p3[1] + ', if/wish ' + r.p4[0] + ' из ' + r.p4[1] + '.';
+    var text = summary();
+    $('out').value = text; $('copied').hidden = true; $('out').hidden = true;
+    if(st.sentOk){ $('d-send').textContent = 'Результат отправлен. Ничего пересылать не нужно.'; return; }
+    $('d-send').textContent = 'Отправляю результат…';
+    send(text).then(function(){
+      st.sentOk = true; save();
+      $('d-send').textContent = 'Результат отправлен. Ничего пересылать не нужно.';
+    }, function(){
+      $('d-send').textContent = 'Не получилось отправить автоматически. Нажми «Copy my result» и пришли текст в Telegram.';
+    });
+  }
+
+  $('go').addEventListener('click', function(){
+    st.name = $('name').value.trim(); if(!st.startedAt) st.startedAt = Date.now();
+    st.scr = 'learn'; save(); renderLearn();
+  });
+  $('learn-next').addEventListener('click', function(){ st.scr = 'item'; save(); renderItem(); });
+  $('it-check').addEventListener('click', check);
+  $('it-ans').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+  // After a wrong answer, editing the field allows another try.
+  $('it-ans').addEventListener('input', function(){
+    var a = st.ans[st.i];
+    if(a.ok1 !== null && !a.ok){ $('it-fb').hidden = true; $('it-check').textContent = 'Check'; }
+  });
+  $('it-back').addEventListener('click', function(){
+    if(st.i > 0){ st.i--; save(); renderItem(); } else { st.scr = 'learn'; save(); renderLearn(); }
+  });
+  $('sent').addEventListener('input', function(e){ st.sent = e.target.value; paintSent(); save(); });
+  $('sent-back').addEventListener('click', function(){ st.scr = 'item'; st.i = N - 1; save(); renderItem(); });
+  $('sent-next').addEventListener('click', function(){ if(lines(st.sent).length < MIN_SENT) return; st.scr = 'read'; save(); renderRead(); });
+  $('read-back').addEventListener('click', function(){ st.scr = 'sent'; save(); renderSent(); });
+  $('finish').addEventListener('click', function(){ st.scr = 'done'; st.endedAt = Date.now(); save(); renderDone(); });
+  $('copy').addEventListener('click', function(){
+    var out = $('out'), text = out.value;
+    function fallback(){ out.hidden = false; out.focus(); out.select(); $('copied').textContent = 'Выдели весь текст ниже и скопируй.'; $('copied').hidden = false; }
+    function done(){ $('copied').textContent = 'Скопировано.'; $('copied').hidden = false; }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); } }catch(e){ fallback(); }
+  });
+  $('again').addEventListener('click', function(){
+    if(!window.confirm('Начать заново? Ответы будут сброшены.')) return;
+    st = fresh(st.name); save(); start();
+  });
+
+  function start(){
+    $('name').value = st.name || '';
+    if(st.scr === 'learn') renderLearn();
+    else if(st.scr === 'item') renderItem();
+    else if(st.scr === 'sent') renderSent();
+    else if(st.scr === 'read') renderRead();
+    else if(st.scr === 'done') renderDone();
+    else { show('scr-start'); progress(0, ''); }
+  }
+  load(); start();
+})();
+</script>
+</body>
+</html>
